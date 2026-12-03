@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>录入闲鱼商品</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header><span class="mark">机</span><div><strong>闲鱼报价录入</strong><small>由你选择 · 由你确认</small></div></header>
+    <label>配置网站地址<input id="siteUrl" type="url" placeholder="https://你的域名"></label>
+    <div class="current-tab"><span class="tab-dot"></span><span id="currentUrl">读取当前标签页链接…</span></div>
+    <label>商品标题<input id="title" type="text" maxlength="180" placeholder="填写型号、成色和关键规格"></label>
+    <div class="two-cols"><label>商品价格（元）<input id="price" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>运费（元）<input id="shipping" type="number" min="0" step="0.01" placeholder="包邮填 0"></label></div>
+    <p class="hint">扩展只带入当前页面链接和你填写的信息，不读取页面内容或登录凭据。</p>
+    <p class="error" id="error" hidden></p>
+    <button id="submit" type="button">去网站核对并保存 <span>→</span></button>
+  </body>
+</html>

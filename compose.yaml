@@ -1,0 +1,18 @@
+services:
+  pc-build-assistant:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      NODE_ENV: production
+      OFFERS_FILE: /app/storage/offers.json
+      AI_SETTINGS_FILE: /app/storage/ai-settings.json
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - offers-data:/app/storage
+volumes:
+  offers-data:

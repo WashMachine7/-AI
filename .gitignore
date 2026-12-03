@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+data/offers.json
+data/ai-settings.json
+data/ai-settings.json.*.tmp
+node_modules/
+npm-debug.log*
+dist/
+访问凭据.txt

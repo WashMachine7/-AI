@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "主机配置助手 · 闲鱼报价录入",
+  "version": "0.1.0",
+  "description": "由你主动选择闲鱼商品并确认报价后，带入主机配置助手。",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_title": "录入闲鱼商品",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pc-build-assistant",
+  "version": "0.2.0",
+  "private": true,
+  "description": "按预算与用途生成兼容主机配置，并整理商品报价",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  }
+}

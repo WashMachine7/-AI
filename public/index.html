@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f9">
+    <title>主机配置助手</title>
+    <link rel="stylesheet" href="./styles.css?v=0.2.0">
+    <script src="./app.js?v=0.2.1" type="module"></script>
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="主机配置助手首页">
+          <span class="brand-mark">机</span>
+          <span class="brand-copy"><strong>主机配置助手</strong><small>BUILD DESK</small></span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a class="nav-link active" href="#builder">配一台主机</a>
+          <a class="nav-link" href="#offers">商品报价</a>
+          <a class="nav-link" href="#data-sources">数据来源</a>
+          <a class="nav-link" href="#ai-settings">AI 设置</a>
+        </nav>
+        <div class="topbar-actions">
+          <span class="privacy-label"><i></i>个人空间</span>
+          <button class="button button-quiet button-small" id="logoutButton" type="button" hidden>退出登录</button>
+          <span class="avatar" aria-label="个人空间">我</span>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>从预算出发，逐件核对</div>
+            <h1>把预算花在<br><em>真正需要的地方。</em></h1>
+            <p>告诉我你要做什么、预算多少。由 AI 提出选配方案，再逐项核对兼容与报价。</p>
+            <div class="hero-meta">
+              <span><b>01</b> 说明用途</span><span class="meta-divider"></span>
+              <span><b>02</b> 匹配部件</span><span class="meta-divider"></span>
+              <span><b>03</b> 核对报价</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="chip-card"><span class="chip-label">BUILD</span><strong>PC</strong><span class="chip-lines"></span></div>
+            <span class="float-tag float-tag-one">COMPATIBLE <b>✓</b></span>
+            <span class="float-tag float-tag-two"><i></i> SMART PICK</span>
+            <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span>
+          </div>
+        </section>
+
+        <section class="notice notice-warning" id="demoNotice" hidden>
+          <span class="notice-icon">!</span>
+          <div><strong>当前还没有接入实时平台报价。</strong><span>可先用演示数据体验流程；演示价不是当前市场价格，也不能用于购买决策。</span></div>
+          <button class="text-button" id="demoNoticeButton" type="button">体验示例配置 <span>→</span></button>
+        </section>
+
+        <section class="workspace" id="builder">
+          <div class="panel builder-panel">
+            <div class="panel-heading">
+              <div><div class="section-kicker">CONFIGURE</div><h2>先告诉我你的需求</h2></div>
+              <span class="step-count">1 <i>/</i> 3</span>
+            </div>
+            <form id="builderForm">
+              <fieldset class="field-group generation-field">
+                <legend class="field-heading">方案生成方式 <span id="aiBuilderStatus">AI 尚未配置</span></legend>
+                <div class="segmented-control generation-control">
+                  <label><input type="radio" name="mode" value="ai" checked><span>AI 选配方案</span></label>
+                  <label><input type="radio" name="mode" value="rules"><span>规则筛选方案</span></label>
+                </div>
+                <p class="generation-help" id="generationHelp">先在 <a href="#ai-settings">AI 设置</a>中填写服务地址、模型与密钥。</p>
+              </fieldset>
+              <div class="field-group">
+                <div class="field-heading"><label for="budgetInput">整机预算</label><span>人民币 · 含主机部件</span></div>
+                <div class="budget-input-wrap"><span>¥</span><input id="budgetInput" name="budget" type="number" min="1000" max="100000" step="100" value="5000" required><span class="budget-unit">元</span></div>
+                <div class="budget-presets" aria-label="预算快捷选择">
+                  <button type="button" data-budget="3000">¥3,000</button><button type="button" data-budget="5000" class="selected">¥5,000</button><button type="button" data-budget="8000">¥8,000</button><button type="button" data-budget="12000">¥12,000</button>
+                </div>
+              </div>
+
+              <fieldset class="field-group use-fieldset">
+                <legend>主要用途 <span>选最重要的一项</span></legend>
+                <div class="use-options">
+                  <label class="use-option selected"><input type="radio" name="use" value="gaming" checked><span class="use-icon icon-game">⌁</span><strong>游戏</strong><small>网游 / 3A 大作</small><span class="radio-dot"></span></label>
+                  <label class="use-option"><input type="radio" name="use" value="office"><span class="use-icon icon-office">▤</span><strong>办公</strong><small>学习 / 日常办公</small><span class="radio-dot"></span></label>
+                  <label class="use-option"><input type="radio" name="use" value="creator"><span class="use-icon icon-create">◩</span><strong>剪辑与创作</strong><small>视频 / 设计 / 3D</small><span class="radio-dot"></span></label>
+                </div>
+              </fieldset>
+
+              <div class="field-group details-field">
+                <div class="field-heading"><label for="detailsInput">补充说明 <span class="optional">选填</span></label><span>写下具体软件、游戏或分辨率</span></div>
+                <textarea id="detailsInput" name="details" rows="3" placeholder="例如：主要玩《黑神话：悟空》，希望 2K 分辨率；或使用 Premiere 剪辑 4K 视频……"></textarea>
+              </div>
+
+              <div class="field-group channel-field">
+                <div class="field-heading"><span class="field-label">价格偏好</span><span>影响报价组合</span></div>
+                <div class="segmented-control">
+                  <label><input type="radio" name="preference" value="new"><span>全新优先</span></label>
+                  <label><input type="radio" name="preference" value="mixed" checked><span>新旧混搭</span></label>
+                  <label><input type="radio" name="preference" value="used"><span>二手优先</span></label>
+                </div>
+              </div>
+
+              <label class="demo-toggle"><input id="includeDemo" type="checkbox"><span class="toggle-ui"></span><span><strong>使用演示报价体验</strong><small>样例价格仅预览流程，非实时市场价</small></span></label>
+              <button class="button button-primary button-generate" type="submit"><span>生成我的配置</span><b>→</b></button>
+              <p class="form-footnote"><span class="tiny-lock">▣</span> 仅包含主机部件，显示器与外设不计入预算。</p>
+            </form>
+          </div>
+
+          <section class="panel result-panel" aria-live="polite">
+            <div class="panel-heading result-heading">
+              <div><div class="section-kicker">YOUR BUILD</div><h2>你的配置方案</h2></div>
+              <span class="result-status" id="resultStatus"><i></i>等待生成</span>
+            </div>
+            <div id="resultContent" class="result-content">
+              <div class="empty-result">
+                <div class="empty-art"><span class="empty-ring"></span><span class="empty-box">PC</span><span class="empty-dot dot-a"></span><span class="empty-dot dot-b"></span></div>
+                <h3>你的下一台主机，<br>从这里开始。</h3>
+                <p>填好预算和用途，由 AI 选择部件并说明理由；价格与兼容条件会单独核对。</p>
+                <div class="empty-stats"><span><b>8</b><small>类硬件</small></span><span><b>逐项</b><small>规格校验</small></span><span><b>2</b><small>报价渠道</small></span></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="lower-grid">
+          <section class="panel offers-panel" id="offers">
+            <div class="panel-heading offers-heading">
+              <div><div class="section-kicker">PRICE DESK</div><h2>商品报价池 <span id="offerCountBadge" class="count-badge">0</span></h2></div>
+              <button class="button button-outline button-small" id="addOfferButton" type="button"><b>＋</b> 录入报价</button>
+            </div>
+            <div class="offer-toolbar">
+              <div class="offer-filter-tabs"><button class="active" data-filter="all" type="button">全部</button><button data-filter="pdd" type="button">拼多多</button><button data-filter="xianyu" type="button">闲鱼</button></div>
+              <span id="offerFreshness">按查询时间排序</span>
+            </div>
+            <div id="offerList" class="offer-list"><div class="list-empty"><span>◌</span><p>报价池还空着</p><small>从拼多多查询商品，或录入闲鱼候选商品。</small></div></div>
+          </section>
+
+          <section class="panel source-panel" id="data-sources">
+            <div class="panel-heading">
+              <div><div class="section-kicker">DATA SOURCES</div><h2>查找新报价</h2></div>
+              <span class="source-live-tag"><i></i>按需查询</span>
+            </div>
+            <div class="source-card source-pdd">
+              <div class="source-card-head"><div class="source-logo pdd-logo">拼</div><div><strong>拼多多 · 多多进宝</strong><small id="pddStatusText">官方接口尚未配置</small></div><span class="source-pill pending" id="pddStatusPill">未连接</span></div>
+              <form id="pddSearchForm" class="pdd-search-form">
+                <label for="pddPartSelect">把搜索结果关联到硬件</label>
+                <select id="pddPartSelect" required><option value="">选择目录型号</option></select>
+                <div class="search-row"><input id="pddKeyword" type="search" minlength="2" placeholder="输入商品型号关键词" required><button type="submit" aria-label="查询拼多多">查找</button></div>
+              </form>
+              <div id="pddResults" class="pdd-results" hidden></div>
+              <div class="source-card-foot"><span>只展示多多进宝范围内的商品</span><span>商品规格与运费需确认</span></div>
+            </div>
+            <div class="source-card source-xianyu">
+              <div class="source-card-head"><div class="source-logo xianyu-logo">闲</div><div><strong>闲鱼 · 手动确认</strong><small>由你登录并挑选商品</small></div><span class="source-pill user-step">需你选择</span></div>
+              <p class="source-description">在闲鱼找到候选商品后，用浏览器扩展带入链接；再核对型号、成色、价格与运费。</p>
+              <button class="button button-outline button-small xianyu-button" id="xianyuManualButton" type="button">手动录入闲鱼商品 <span>↗</span></button>
+              <a class="extension-download" href="./downloads/xianyu-extension.zip" download>下载浏览器扩展 ↓</a>
+              <p class="extension-help">解压后，在 Chrome 扩展管理页启用开发者模式，选择“加载已解压的扩展程序”。</p>
+              <div class="source-card-foot"><span>不读取账号密码或页面登录信息</span><span>自动搜索需平台授权</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel ai-settings-panel" id="ai-settings">
+          <div class="panel-heading">
+            <div><div class="section-kicker">AI CONNECTION</div><h2>AI 服务设置</h2></div>
+            <span class="source-pill pending" id="aiStatusPill">未配置</span>
+          </div>
+          <p class="ai-settings-copy">连接支持 OpenAI 兼容接口的服务，让 AI 根据预算、用途和硬件目录提出方案。请求由服务器发出：填写 <code>http://127.0.0.1:11434/v1</code> 或 <code>http://localhost:11434/v1</code> 时，指向运行本系统的服务器（Docker 中则指向应用容器）；本机服务可不填 API Key。指定网关 <code>http://10.144.144.5:3425</code> 也可通过 HTTP 使用；HTTP 会明文传输 API Key，仅在可信网络中使用，并确保服务器能访问该网关。密钥保存在服务器，不会在页面回显。</p>
+          <form id="aiSettingsForm" autocomplete="off">
+            <div class="ai-settings-grid">
+              <label class="dialog-field ai-base-field">服务地址（Base URL）<input id="aiBaseUrl" name="baseUrl" type="url" maxlength="1000" placeholder="https://你的服务地址/v1 或 http://127.0.0.1:11434/v1" autocomplete="off" required></label>
+              <label class="dialog-field">模型名称<input id="aiModel" name="model" maxlength="200" placeholder="填写服务商提供的模型名称" autocomplete="off" required></label>
+              <label class="dialog-field ai-key-field">API Key <span class="optional" id="aiKeyStatus">本机服务可留空 · 尚未保存密钥</span><input id="aiApiKey" name="apiKey" type="password" maxlength="4096" placeholder="公网服务必填；本机服务可留空" autocomplete="new-password"></label>
+              <label class="dialog-field">调用超时（秒）<input id="aiTimeout" name="timeoutSeconds" type="number" min="10" max="120" step="1" value="60" required></label>
+            </div>
+            <div class="ai-settings-options">
+              <label class="quote-confirmation"><input id="aiEnabled" name="enabled" type="checkbox" checked>启用 AI 生成配置方案</label>
+              <label class="quote-confirmation"><input id="aiClearApiKey" name="clearApiKey" type="checkbox">清除已保存的密钥</label>
+            </div>
+            <p class="ai-settings-note">调用时会把预算、用途描述、硬件规格和候选报价发送到你配置的 AI 服务。AI 不会代替商品核价；没有报价时只给出待核价的选配建议。</p>
+            <p class="ai-settings-message" id="aiSettingsMessage" role="status" hidden></p>
+            <div class="ai-settings-actions">
+              <button class="button button-primary button-small" id="aiSaveButton" type="submit">保存 AI 设置</button>
+              <button class="button button-outline button-small" id="aiTestButton" type="button">测试已保存的连接</button>
+              <span>测试会调用已保存的服务，可能产生少量费用。</span>
+            </div>
+          </form>
+        </section>
+
+        <section class="compatibility-strip">
+          <div class="compat-icon">✓</div><div><strong>先兼容，再比价。</strong><span>CPU 插槽、内存代际、机箱空间、电源余量等硬性条件会逐项校验。</span></div>
+          <a href="#offers">查看商品报价 <span>→</span></a>
+        </section>
+      </main>
+
+      <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">机</span><span class="brand-copy"><strong>主机配置助手</strong><small>BUILD DESK</small></span></a><span>为每一笔预算，找到更合适的组合。</span><span>个人使用 · 报价以商品页面为准</span></footer>
+    </div>
+
+    <dialog id="offerDialog" class="offer-dialog">
+      <form id="offerForm" method="dialog">
+        <div class="dialog-heading"><div><div class="section-kicker">ADD A QUOTE</div><h2>确认商品报价</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button></div>
+        <p class="dialog-copy">请核实商品规格、成色和运费。商品报价会带上记录时间，配置生成时过滤过期报价。</p>
+        <label class="dialog-field">关联硬件型号<select name="partId" id="offerPartId" required><option value="">请选择具体型号</option></select></label>
+        <div class="dialog-two"><label class="dialog-field">来源<select name="marketplace" id="offerMarketplace"><option value="xianyu">闲鱼</option><option value="pdd">拼多多</option><option value="manual">其他手动报价</option></select></label><label class="dialog-field">商品成色<select name="condition"><option value="二手">二手</option><option value="全新">全新</option><option value="未知">待确认</option></select></label></div>
+        <label class="dialog-field">商品标题<input name="title" id="offerTitle" maxlength="180" required placeholder="填写商品标题和关键规格"></label>
+        <div class="dialog-two"><label class="dialog-field">商品价格（元）<input name="price" id="offerPrice" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label class="dialog-field">运费（元）<input name="shipping" id="offerShipping" type="number" min="0" step="0.01" required placeholder="包邮请填 0"></label></div>
+        <label class="dialog-field">商品链接<input name="url" id="offerUrl" type="url" placeholder="https://..."></label>
+        <label class="dialog-field">核对备注 <span class="optional">选填</span><textarea name="notes" rows="2" maxlength="500" placeholder="如：显卡已拆机测试，包含原盒；优惠券需满足满减条件……"></textarea></label>
+        <p class="dialog-error" id="offerError" role="alert" hidden></p>
+        <label class="quote-confirmation"><input name="confirmed" type="checkbox" required>我已核对具体型号、套装数量、成色、优惠条件及运费。</label>
+        <p class="quote-help">平台名称只是报价来源标记；手动录入不代表系统已从平台验证此商品。</p>
+        <div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog>取消</button><button class="button button-primary" id="saveOfferButton" type="submit">保存这条报价 <span>→</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog id="loginDialog" class="login-dialog">
+      <form id="loginForm" method="dialog">
+        <div class="login-brand"><span class="brand-mark">机</span></div>
+        <div class="section-kicker">PRIVATE BUILD DESK</div><h2>登录个人空间</h2>
+        <p>此网站为个人配置工具，请使用你设置的访问密码。</p>
+        <label class="dialog-field">访问密码<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <p class="dialog-error" id="loginError" role="alert" hidden></p>
+        <button class="button button-primary login-submit" type="submit">进入配置空间 <span>→</span></button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
